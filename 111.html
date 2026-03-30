@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麥味登 | 晨間的高級輕食饗宴</title>
+    <!-- Google Fonts: Noto Serif TC (標題) & Noto Sans TC (內文) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-dark': '#1A1C19', // 深橄欖黑
+                        'brand-primary': '#4A5D4E', // 莫蘭迪綠
+                        'brand-accent': '#C5A358', // 琥珀金
+                        'brand-light': '#F8F7F2', // 奶油米色
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'modern': '1.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #F8F7F2; color: #1A1C19; overflow-x: hidden; }
+        /* 更新 Hero 背景圖 */
+        .hero-gradient { 
+            background: linear-gradient(rgba(26, 28, 25, 0.6), rgba(26, 28, 25, 0.6)), url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&q=80&w=2000'); 
+            background-size: cover; 
+            background-position: center; 
+        }
+        /* 強化玻璃卡片對比度 */
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(12px); 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+        }
+        .text-justify-custom { text-align: justify; text-justify: inter-character; }
+        
+        /* 自定義捲軸 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F8F7F2; }
+        ::-webkit-scrollbar-thumb { background: #4A5D4E; border-radius: 10px; }
+
+        /* 門市搜尋框動畫 */
+        .search-focus:focus-within {
+            box-shadow: 0 0 0 2px #C5A358;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav class="fixed w-full z-50 px-6 py-4 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center bg-white/90 backdrop-blur-md px-8 py-3 rounded-full shadow-sm">
+            <div class="flex items-center space-x-2">
+                <span class="font-serif text-2xl font-black tracking-tighter text-brand-primary">麥味登</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] border-l border-gray-300 pl-2 text-gray-500">Premium<br>Brunch</span>
+            </div>
+            <div class="hidden md:flex space-x-10 font-medium text-sm text-gray-700">
+                <a href="#story" class="hover:text-brand-accent transition-colors">品牌故事</a>
+                <a href="#menu" class="hover:text-brand-accent transition-colors">精選菜單</a>
+                <a href="#location" class="hover:text-brand-accent transition-colors">尋找門市</a>
+            </div>
+            <button class="bg-brand-primary text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-brand-dark transition-all duration-300 shadow-md">
+                立即訂餐
+            </button>
+        </div>
+    </nav>
+
+    <!-- 首屏區塊 (Hero Section) -->
+    <section class="relative h-screen flex items-center justify-center hero-gradient text-white">
+        <div class="text-center px-4" data-aos="fade-up" data-aos-duration="1500">
+            <p class="text-brand-accent font-medium tracking-[0.5em] mb-6 uppercase text-sm">Experience the Morning Ritual</p>
+            <h1 class="font-serif text-5xl md:text-8xl mb-8 leading-tight">麥味登美味早餐</h1>
+            <p class="text-lg md:text-xl font-light tracking-widest mb-12 opacity-90 max-w-2xl mx-auto">
+                不僅僅是一份早餐，更是我們對生活美學的堅持。<br>讓新鮮食材與精緻手作，喚醒您一整天的活力。
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="#menu" class="group bg-brand-accent text-white px-10 py-4 rounded-modern font-bold text-lg hover:bg-white hover:text-brand-dark transition-all duration-500 flex items-center">
+                    立即預訂早餐
+                    <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-2 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 品牌使命故事 (Story Section) -->
+    <section id="story" class="py-24 px-6 bg-brand-light">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1000" class="rounded-modern shadow-2xl z-10 relative object-cover h-[500px] w-full" alt="店內氛圍圖">
+                <div class="absolute -bottom-10 -right-10 w-64 h-64 bg-brand-primary/10 rounded-full -z-0"></div>
+                <div class="absolute -top-6 -left-6 border-2 border-brand-accent w-full h-full rounded-modern -z-10 translate-x-2 translate-y-2"></div>
+            </div>
+            <div data-aos="fade-left">
+                <h2 class="font-serif text-4xl md:text-5xl mb-8 text-brand-primary">一份關於質感的承諾</h2>
+                <p class="text-gray-600 leading-loose text-justify-custom mb-8 text-lg">
+                    在麥味登，我們相信「早餐」是一天中最重要的儀式感。我們嚴選來自產地的天然食材，捨棄過度的加工，保留食材最原始的甘甜。每一份三明治的折疊、每一杯咖啡的萃取，都傾注了我們對品質的偏執。我們致力於將高級餐廳的細緻服務帶入輕食早午餐，讓您在繁忙的都市生活中，擁有一方溫暖且奢華的休憩天地。
+                </p>
+                <div class="grid grid-cols-2 gap-8 border-t border-gray-200 pt-8">
+                    <div>
+                        <h4 class="font-bold text-2xl text-brand-accent">100%</h4>
+                        <p class="text-sm text-gray-500 uppercase tracking-tighter">產地直送食材</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-2xl text-brand-accent">30+</h4>
+                        <p class="text-sm text-gray-500 uppercase tracking-tighter">星級創意配方</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 推薦食物介紹 (Menu Section) -->
+    <section id="menu" class="py-24 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4 text-brand-primary">主廚推薦輕食</h2>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mb-6"></div>
+                <p class="text-gray-500 max-w-xl mx-auto">為您挑選的今日之最，完美的營養比例，滿足挑剔的味蕾。</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- 食物卡片 1 -->
+                <div class="group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="relative overflow-hidden rounded-modern mb-6 shadow-lg h-80">
+                        <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="酪梨吐司">
+                        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold tracking-widest text-brand-primary shadow-sm">精選</div>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-2 group-hover:text-brand-accent transition-colors">酪梨水波蛋厚吐司</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">嚴選完熟酪梨泥配上土雞水波蛋，灑上初榨橄欖油與黑胡椒。</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-brand-primary font-bold text-xl">$180</span>
+                        <button class="bg-brand-light text-brand-primary px-4 py-2 rounded-full text-xs font-bold hover:bg-brand-primary hover:text-white transition-all">
+                            立即點餐
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 食物卡片 2 -->
+                <div class="group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="relative overflow-hidden rounded-modern mb-6 shadow-lg h-80">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="鮭魚沙拉">
+                        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold tracking-widest text-brand-primary shadow-sm">人氣</div>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-2 group-hover:text-brand-accent transition-colors">挪威燻鮭魚超級沙拉</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">低溫燻製鮭魚，搭配藜麥、堅果與當季有機鮮蔬，營養滿分。</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-brand-primary font-bold text-xl">$220</span>
+                        <button class="bg-brand-light text-brand-primary px-4 py-2 rounded-full text-xs font-bold hover:bg-brand-primary hover:text-white transition-all">
+                            立即點餐
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 食物卡片 3 -->
+                <div class="group" data-aos="fade-up" data-aos-delay="300">
+                    <div class="relative overflow-hidden rounded-modern mb-6 shadow-lg h-80">
+                        <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="法式餐點">
+                        <div class="absolute top-4 right-4 bg-white/90 px-3 py-1 rounded-full text-xs font-bold tracking-widest text-brand-primary shadow-sm">新品</div>
+                    </div>
+                    <h3 class="font-serif text-2xl mb-2 group-hover:text-brand-accent transition-colors">法式松露嫩蛋蕈菇餐</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">濃郁黑松露與現炒季節蕈菇，搭配香醇法式嫩蛋，奢華極致。</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-brand-primary font-bold text-xl">$250</span>
+                        <button class="bg-brand-light text-brand-primary px-4 py-2 rounded-full text-xs font-bold hover:bg-brand-primary hover:text-white transition-all">
+                            立即點餐
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 用戶信任感區塊 (Testimonial) - 優化易讀性 -->
+    <section id="trust" class="py-24 px-6 bg-brand-dark text-white overflow-hidden relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <h2 class="font-serif text-4xl mb-6">他們眼中的<br><span class="text-brand-accent">麥味登時光</span></h2>
+                    <p class="text-gray-300 mb-8 italic text-lg leading-relaxed">"從踏入店門的那一刻起，我就知道這不只是一家早餐店。服務、氛圍與食物的質感，完全刷新了我對早午餐的定義。"</p>
+                    <div class="flex items-center space-x-4">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=100" class="w-14 h-14 rounded-full border-2 border-brand-accent object-cover" alt="評論者頭像">
+                        <div>
+                            <p class="font-bold text-white text-lg">陳銘德</p>
+                            <p class="text-xs text-brand-accent uppercase tracking-widest font-medium">知名美食評論博主</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" data-aos="zoom-in">
+                    <!-- 強化對比的評價小方格 -->
+                    <div class="glass-card p-8 rounded-modern hover:border-brand-accent transition-all duration-300 group">
+                        <i data-lucide="quote" class="text-brand-accent w-8 h-8 mb-4 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                        <p class="text-white text-md leading-relaxed font-light mb-4">
+                            環境非常適合工作與閱讀，不僅空間感十足，連背景音樂的選擇都非常有品味，咖啡水準極高。
+                        </p>
+                        <div class="flex text-brand-accent">
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                        </div>
+                    </div>
+                    <div class="glass-card p-8 rounded-modern md:mt-12 hover:border-brand-accent transition-all duration-300 group">
+                        <i data-lucide="quote" class="text-brand-accent w-8 h-8 mb-4 opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                        <p class="text-white text-md leading-relaxed font-light mb-4">
+                            服務人員專業且親切，推薦的燻鮭魚沙拉新鮮度滿分，搭配的堅果碎與醬汁層次非常豐富。
+                        </p>
+                        <div class="flex text-brand-accent">
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-brand-accent"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 新增區塊：尋找門市 (Location Finder) -->
+    <section id="location" class="py-24 px-6 bg-brand-light">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-serif text-4xl mb-8 text-brand-primary" data-aos="fade-up">尋找附近的麥味登</h2>
+            <p class="text-gray-500 mb-12" data-aos="fade-up" data-aos-delay="100">輸入您的所在位置，即刻開啟今日的高級早餐儀式。</p>
+            
+            <div class="flex flex-col md:flex-row gap-4 bg-white p-2 rounded-modern shadow-xl search-focus transition-all overflow-hidden" data-aos="zoom-in">
+                <div class="flex-1 flex items-center px-6 py-4">
+                    <i data-lucide="map-pin" class="text-brand-accent mr-4"></i>
+                    <input type="text" placeholder="輸入區域、路名或郵遞區號..." class="w-full outline-none text-lg text-gray-700 bg-transparent">
+                </div>
+                <button class="bg-brand-primary text-white px-10 py-4 rounded-modern font-bold hover:bg-brand-dark transition-all flex items-center justify-center">
+                    搜尋門市 <i data-lucide="search" class="ml-2 w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div class="mt-12 flex flex-wrap justify-center gap-6" data-aos="fade-up">
+                <span class="text-sm text-gray-400">熱門地點：</span>
+                <a href="#" class="text-sm font-bold text-brand-primary border-b border-brand-accent hover:text-brand-accent transition-colors">大安旗艦店</a>
+                <a href="#" class="text-sm font-bold text-brand-primary border-b border-brand-accent hover:text-brand-accent transition-colors">信義莊敬店</a>
+                <a href="#" class="text-sm font-bold text-brand-primary border-b border-brand-accent hover:text-brand-accent transition-colors">內湖科學園區店</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-20 pb-10 px-6 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <span class="font-serif text-3xl font-black text-brand-primary">麥味登</span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        致力於提供最高品質的輕食與服務，讓每個早晨都值得期待。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-brand-primary hover:bg-brand-primary hover:text-white transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-brand-primary hover:bg-brand-primary hover:text-white transition-all"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-brand-primary">聯絡我們</h4>
+                    <ul class="text-gray-500 text-sm space-y-4">
+                        <li class="flex items-start"><i data-lucide="map-pin" class="w-4 h-4 mr-2 text-brand-accent mt-1"></i> 台北市大安區質感路 88 號</li>
+                        <li class="flex items-center"><i data-lucide="phone" class="w-4 h-4 mr-2 text-brand-accent"></i> 02-2345-6789</li>
+                        <li class="flex items-center"><i data-lucide="mail" class="w-4 h-4 mr-2 text-brand-accent"></i> service@mwd.com.tw</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-brand-primary">營業時間</h4>
+                    <ul class="text-gray-500 text-sm space-y-4">
+                        <li>週一 — 週五: 07:00 - 15:00</li>
+                        <li>週六 — 週日: 08:00 - 17:00</li>
+                        <li class="text-brand-accent font-medium">※ 最後點餐時間為結束前 30 分鐘</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 uppercase tracking-widest text-xs text-brand-primary">總部位置</h4>
+                    <div class="w-full h-32 bg-gray-100 rounded-modern overflow-hidden relative shadow-inner">
+                        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover grayscale opacity-60" alt="Map Preview">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="bg-white/90 text-brand-primary text-[10px] px-3 py-1 rounded-full font-bold shadow-sm">VIEW ON GOOGLE MAPS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400 text-[10px] uppercase tracking-widest">
+                <p>&copy; 2024 麥味登 MY WARM DAY. All Rights Reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-brand-primary transition-colors">隱私權政策</a>
+                    <a href="#" class="hover:text-brand-primary transition-colors">服務條款</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化動畫與圖標
+        window.onload = function() {
+            lucide.createIcons();
+            AOS.init({
+                duration: 1000,
+                once: true,
+                offset: 100
+            });
+
+            // 滾動導覽列效果
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('py-2');
+                    navbar.querySelector('div').classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('py-2');
+                    navbar.querySelector('div').classList.remove('shadow-md');
+                }
+            });
+        }
+
+        // 平滑滾動
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
